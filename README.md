@@ -84,12 +84,7 @@ Out of 294 test employees:
 - Every prediction can be explained, so results can be checked and questioned.
 - Real HR data should be protected and seen only by authorized people.
 
-## Skills this project shows
-- **Data preparation:** cleaning data, handling missing values, building new features
-- **Machine learning:** classification, train/test evaluation, handling uneven data
-- **Explaining results:** turning model output into plain-English reasons for business users
-- **Deployment:** building a web app and packaging it with Docker
-- **Business thinking:** tying the model to a real cost problem and stating its limits honestly
+
 
 ---
 
