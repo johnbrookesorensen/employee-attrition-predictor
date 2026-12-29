@@ -162,4 +162,4 @@ IBM HR Analytics Employee Attrition & Performance: a fictional dataset created b
 
 ## Contact
 **John Sorensen** · M.S. Business Analytics (Machine Learning minor), Golden Gate University
-[LinkedIn](https://www.linkedin.com/in/YOUR-LINKEDIN) · [Email](mailto:YOUR-EMAIL)
+[LinkedIn](https://www.linkedin.com/in/johnsorensen23) · [Email](mailto:brookjohn157@gmail.com)
