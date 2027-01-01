@@ -75,8 +75,18 @@ Out of 294 test employees:
 ## What I'd do next
 - **Catch more people who quit:** rebalance the data so the model learns more from employees who left.
 - **Keep it current:** retrain the model regularly as new employee data comes in.
-- **Show explanations in the app:** right now the plain-English reasons appear in the notebook. Adding them to the web form would let HR see them instantly.
+- **Show explanations in the app:** adding the plain-English reasons to the web form would let HR see them instantly. Each prediction would come with its SHAP explanation, showing what raised or lowered that employee's risk. I'd also redesign the form for HR users, with dropdown menus, clear labels and a simple low, medium or high risk result.
+- **Ask HR only for what they know:** I'd remove the graph degree and graph clustering boxes and have the app calculate both automatically from department, job role and overtime.
 - **Test on real data:** IBM made this dataset up for teaching, so the model should be tested on real company data before anyone relies on it.
+
+### My plan to optimize the model
+I'd use a **hill-climbing** approach: change one thing at a time, keep it only if the scores improve, and repeat until they level off.
+
+1. **Set the target:** raise recall on employees who leave first (26% today), because a missed leaver is the costliest mistake. Set minimum levels for precision (55% today) and accuracy (84.7% today) so the gains don't come from flagging everyone.
+2. **Measure fairly:** score every change with 5-fold cross-validation on the training data, and save the test set for one final check.
+3. **Climb one step at a time:** try rebalancing methods such as SMOTE, then tune the forest's settings (tree depth, leaf size, number of trees), then adjust the risk cutoff that triggers a warning, then compare against XGBoost.
+4. **Avoid false peaks:** repeat the search from several starting points, so it doesn't settle for the first decent result.
+5. **Report the outcome:** compare recall, precision and accuracy before and after, and explain what each change means for HR.
 
 ## Using it responsibly
 - **Gender is excluded** from the model to reduce bias.
@@ -153,8 +163,14 @@ Notes: results were reproduced exactly with scikit-learn 1.8.0, and other versio
 </details>
 
 ## About the data
-IBM HR Analytics Employee Attrition & Performance: a fictional dataset created by IBM data scientists for teaching, published on Kaggle. It isn't included here; see `data/README.md` for where to download it.
+**[IBM HR Analytics Employee Attrition & Performance (view on Kaggle)](https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset)**
+
+A fictional dataset created by IBM data scientists for teaching. It isn't included in this repository, so use the link above to view or download it.
 
 ## Contact
-**John Sorensen** · M.S. Business Analytics (Machine Learning minor), Golden Gate University
+**John Sorensen**
+
+- M.S. Business Analytics (ML minor), Golden Gate University
+- B.S. Finance, San Jose State University
+
 [LinkedIn](https://www.linkedin.com/in/johnsorensen23) · [Email](mailto:brookjohn157@gmail.com)
